@@ -45,8 +45,9 @@ substructures. Mean 21.5 bits set per molecule.
 
 ## Results
 
-All numbers are test-set RMSE in log units. Same train/test molecules in both
-columns; only the assignment rule differs.
+All numbers are test-set RMSE in log units. Both columns use the same 1,128
+molecules and the same 902/226 split sizes; only the rule that assigns a
+molecule to train or test differs.
 
 | Features | Model | Random split | Scaffold split | Overstatement |
 |---|---|---|---|---|
@@ -63,11 +64,12 @@ columns; only the assignment rule differs.
 | (A+B) combined | RF | 0.620 | 0.962 | +55% |
 | **(A+B) combined** | **XGBoost** | **0.548** | **0.905** | **+65%** |
 
-Baseline for reference: predicting the training mean gives RMSE 2.10.
+Baseline for reference: predicting the training mean gives RMSE 2.24 on the
+scaffold test set (2.06 on the random one).
 
 ### Four findings
 
-**1. Random splits overstate performance for every model** (+41% to +196%).
+**1. Random splits overstate performance for every model** (+41% to +195%).
 1,128 molecules share only 269 scaffolds — roughly 4 analogues per scaffold — so
 a random split routinely places close structural analogues on both sides of the
 train/test boundary. The scaffold-split column is the number that reflects
@@ -89,7 +91,7 @@ which is where L2 regularization earns its keep.
 **4. Errors are chemically interpretable — and point at a missing feature.**
 Permutation importance is dominated by LogP (ΔRMSE 1.33; next highest is TPSA
 at 0.13), so the model has learned the correct first-order physics. The residual
-tail splits into two chemically coherent groups:
+tail splits into three chemically coherent groups:
 
 - *Sugars predicted too insoluble* (sucrose by 2.6, raffinose by 2.1 log
   units). Polyols hydrate through cooperative hydrogen-bond networks that an
@@ -99,6 +101,12 @@ tail splits into two chemically coherent groups:
   anthraquinone by 2.4, guanine by 2.1 log units). These are hard to dissolve because
   the crystal must be disrupted first, not because they are hydrophobic. None
   of the 7 descriptors encodes lattice energy or melting point.
+- *Ionizable acids predicted too insoluble.* The single largest error on the
+  test set is bromadiolone (3.1 log units), and coumatetralyl misses by 2.2 —
+  both 4-hydroxycoumarins. `MolLogP` is a neutral-species partition
+  coefficient, so a group that is partly ionized in water reads as more
+  lipophilic than it behaves. Two molecules is suggestive, not conclusive; a
+  pKa or charge-state feature is the natural test.
 
 The second group is the known ceiling on this dataset: the General Solubility
 Equation includes a melting-point term precisely for it, and ESOL ships no
