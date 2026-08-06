@@ -1,0 +1,13 @@
+features,model,random_RMSE,scaffold_RMSE,overstatement_%
+(A) descriptors,Linear,0.89,1.259,41.54
+(A) descriptors,Ridge,0.89,1.258,41.396
+(A) descriptors,RF,0.661,1.023,54.832
+(A) descriptors,XGBoost,0.615,1.037,68.535
+(B) Morgan,Linear,2.156,4.618,114.233
+(B) Morgan,Ridge,2.001,3.339,66.908
+(B) Morgan,RF,1.142,1.683,47.418
+(B) Morgan,XGBoost,1.109,1.611,45.285
+(A+B) combined,Linear,2.517,7.426,195.09
+(A+B) combined,Ridge,1.248,2.124,70.138
+(A+B) combined,RF,0.62,0.962,55.042
+(A+B) combined,XGBoost,0.548,0.905,65.206
