@@ -11,3 +11,19 @@ features,model,random_RMSE,scaffold_RMSE,overstatement_%
 (A+B) combined,Ridge,1.248,2.124,70.138
 (A+B) combined,RF,0.62,0.962,55.042
 (A+B) combined,XGBoost,0.548,0.905,65.206
+(C) ChemBERTa mean,Linear,5.314,7.923,49.104
+(C) ChemBERTa mean,Ridge,1.539,2.027,31.685
+(C) ChemBERTa mean,RF,1.242,1.576,26.877
+(C) ChemBERTa mean,XGBoost,1.137,1.482,30.328
+(C) ChemBERTa CLS,Linear,5.179,10.165,96.26
+(C) ChemBERTa CLS,Ridge,1.845,2.908,57.638
+(C) ChemBERTa CLS,RF,1.24,1.456,17.365
+(C) ChemBERTa CLS,XGBoost,1.157,1.43,23.623
+(A+C) desc + ChemBERTa,Linear,3.586,5.245,46.255
+(A+C) desc + ChemBERTa,Ridge,1.12,1.593,42.308
+(A+C) desc + ChemBERTa,RF,0.658,0.97,47.398
+(A+C) desc + ChemBERTa,XGBoost,0.616,0.923,49.806
+(A+B+C) everything,Linear,1.431,2.172,51.774
+(A+B+C) everything,Ridge,1.183,1.944,64.291
+(A+B+C) everything,RF,0.653,0.965,47.785
+(A+B+C) everything,XGBoost,0.599,0.874,45.791
